@@ -1,0 +1,66 @@
+/* Featured Collection Section */
+
+.featured-collection {
+    width: 100%;
+    min-height: 450px;
+    margin: 50px 0;
+    position: relative;
+}
+
+.featured-image {
+    width: 100%;
+    min-height: 450px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.featured-content {
+    color: #fff;
+    padding: 40px 0 0 40px;    /* Top and left padding for spacing */
+    max-width: 400px;
+    border-radius: 8px;
+    margin: 0;                 /* Remove any auto margin */
+    text-align: left;          /* Align text to the left */
+    box-shadow: none;          /* Remove shadow if any */
+    position: relative;        /* Not absolute, so it stays in flex flow */
+    margin-top:190px;
+}
+.featured-subheadline {
+    font-size: 16px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+    
+}
+
+.featured-headline {
+    font-size: 40px;
+    font-weight: 400;
+    margin-bottom: 18px;
+    line-height: 1.1;
+    margin-top: -8px
+}
+
+.featured-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #fff;
+    color: #222;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.2s, color 0.2s;
+    margin-top: 10px;
+}
+
+.featured-btn:hover {
+    background: #222;
+    color: #fff;
+}
+

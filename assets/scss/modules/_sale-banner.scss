@@ -1,0 +1,196 @@
+/* ===== End of Season Sale Section ===== */
+.eos-section {
+    padding: 50px 0;
+    background: #f8f8f8;
+}
+
+.eos-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* Added padding to align with other sections */
+}
+
+/* Banner (left) */
+.eos-banner {
+    flex: 0 0 55%;
+    position: relative;
+    min-height: 520px;
+    overflow: hidden;
+}
+
+.eos-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% center;
+}
+
+.eos-banner-content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #fff;
+}
+
+.eos-badge {
+    display: inline-block;
+    background: #e53935;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .6px;
+}
+
+.eos-title {
+    font-family: "Playfair Display", serif;
+    font-size: 44px;
+    margin: 14px 0 8px;
+    line-height: 1.04;
+    font-weight: 700;
+    color: #fff;
+}
+
+.eos-subtitle {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.95);
+}
+
+.eos-btn {
+    display: inline-block;
+    background: #fff;
+    color: #111;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Products (right) */
+.eos-products {
+    flex: 0 0 45%;
+    display: flex;
+    gap: 20px;
+    position: relative;
+    z-index: 5;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+/* Card */
+.eos-card {
+    flex: 0 0 194px;
+    background: #fff;
+    padding: 14px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 47px;
+}
+
+.eos-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 6;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.96);
+}
+
+.eos-img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.eos-details { padding-top: 6px; }
+.eos-rating { font-size: 13px; color: #333; display:flex; align-items:center; gap:8px; }
+.eos-name { font-size: 14px; font-weight:500; margin: 8px 0 4px; color:#222; line-height:1.2; }
+.eos-colors { display:flex; gap:6px; list-style:none; padding:0; margin:6px 0; }
+.eos-colors li { width:28px; height:28px; border-radius:50%; border:1px solid #e6e6e6; }
+
+.eos-price { display:flex; gap:10px; align-items:center; margin-top:6px; color:#C20000; font-weight: 700; }
+.eos-old-price {
+    font-size: 16px;
+    font-weight: 500;
+    color: #757575;
+    text-decoration: line-through;
+    margin-right: 5px;
+}
+
+/* ===== Responsive Fixes ===== */
+
+/* Tablet screens */
+@media (max-width: 991px) {
+  .eos-wrapper {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .eos-banner {
+    flex: 0 0 100%;
+    min-height: 400px;
+  }
+
+  .eos-products {
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 cols on tablets */
+    column-gap: 20px;
+    row-gap: 30px; /* vertical gap */
+  }
+
+  .eos-card {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    gap: 20px; /* reduced gap for smaller screens */
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 575px) {
+  .eos-banner-content { 
+    padding: 16px; 
+    text-align: left; 
+  }
+
+  .eos-title { 
+    font-size: 26px; 
+    line-height: 1.2; 
+  }
+
+  .eos-subtitle {
+    font-size: 14px;
+  }
+
+  .eos-img { 
+    height: 160px; 
+  }
+
+  .eos-products {
+    grid-template-columns: 1fr; /* single column */
+    row-gap: 30px; /* vertical gap */
+    justify-items: center; /* center cards */
+  }
+
+  .eos-card {
+    padding: 12px;
+    gap: 16px;
+    width: 100%;
+    max-width: 300px; /* keeps nice width on phones */
+  }
+}
