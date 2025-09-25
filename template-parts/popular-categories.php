@@ -1,34 +1,30 @@
+<?php
+$heading = get_field('categories_heading');
+$categories = [
+    ['img'=>get_field('category_1_img'), 'label'=>get_field('category_1_label'), 'url'=>get_field('category_1_url')],
+    ['img'=>get_field('category_2_img'), 'label'=>get_field('category_2_label'), 'url'=>get_field('category_2_url')],
+    ['img'=>get_field('category_3_img'), 'label'=>get_field('category_3_label'), 'url'=>get_field('category_3_url')],
+    ['img'=>get_field('category_4_img'), 'label'=>get_field('category_4_label'), 'url'=>get_field('category_4_url')],
+];
+?>
+
 <section class="popular-categories bg-light-grey">
     <div class="container">
-        <h2 class="categories-heading">Popular Categories</h2>
+        <?php if($heading): ?>
+            <h2 class="categories-heading"><?php echo esc_html($heading); ?></h2>
+        <?php endif; ?>
+
         <div class="categories-grid">
-            <a href="#" class="category-item">
-                <div class="category-image">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Helmets.png" alt="Helmets">
-                </div>
-                <p class="category-label">HELMETS</p>
-            </a>
-
-            <a href="#" class="category-item">
-                <div class="category-image">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ShowShirts.png" alt="Show Shirts">
-                </div>
-                <p class="category-label">SHOW SHIRTS</p>
-            </a>
-
-            <a href="#" class="category-item">
-                <div class="category-image">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Breeches&Tights.png" alt="Breeches & Tights">
-                </div>
-                <p class="category-label">BREECHES & TIGHTS</p>
-            </a>
-
-            <a href="#" class="category-item">
-                <div class="category-image">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/HorseBlankets.png" alt="Horse Blankets">
-                </div>
-                <p class="category-label">HORSE BLANKETS</p>
-            </a>
+            <?php foreach($categories as $cat): ?>
+                <?php if($cat['img'] && $cat['label'] && $cat['url']): ?>
+                    <a href="<?php echo esc_url($cat['url']); ?>" class="category-item">
+                        <div class="category-image">
+                            <img src="<?php echo esc_url($cat['img']); ?>" alt="<?php echo esc_attr($cat['label']); ?>">
+                        </div>
+                        <p class="category-label"><?php echo esc_html($cat['label']); ?></p>
+                    </a>
+                <?php endif; ?>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>

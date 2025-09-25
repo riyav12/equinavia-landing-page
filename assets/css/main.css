@@ -1492,7 +1492,6 @@
 
 .discipline-image {
   overflow: hidden;
-  border-radius: 6px; /* optional: makes it look cleaner */
 }
 
 .discipline-image img {
@@ -1561,7 +1560,6 @@
   background-position: center center;
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
 }
 
 /* Hotspot Styling */
