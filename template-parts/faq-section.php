@@ -1,41 +1,31 @@
+<?php
+$faq_heading = get_field('faq_heading');
+$questions = [
+    ['q' => get_field('faq_question_1'), 'a' => get_field('faq_answer_1')],
+    ['q' => get_field('faq_question_2'), 'a' => get_field('faq_answer_2')],
+    ['q' => get_field('faq_question_3'), 'a' => get_field('faq_answer_3')],
+    ['q' => get_field('faq_question_4'), 'a' => get_field('faq_answer_4')],
+    ['q' => get_field('faq_question_5'), 'a' => get_field('faq_answer_5')],
+];
+?>
+
 <section class="faq-section bg-light-grey">
     <div class="container">
-        <h2 class="faq-heading">Frequently Asked Questions</h2>
+        <?php if($faq_heading): ?>
+            <h2 class="faq-heading"><?php echo esc_html($faq_heading); ?></h2>
+        <?php endif; ?>
+
         <div class="faq-accordion">
-            <div class="faq-item">
-                <button class="faq-question">How do I return my order?</button>
-                <div class="faq-answer" style="background-color: #ffffff;">
-                    <p>The return process is simple. You can log into your account, find the order you want to return, and follow the instructions. If you checked out as a guest, please use our contact form and include your order number.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">When will my return or exchange be processed?</button>
-                <div class="faq-answer" style="background-color: #ffffff;">
-                    <p>Returns are usually processed within 5-7 business days after we receive your package. You will receive an email confirmation once the process is complete and your refund or exchange is issued.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">I requested a refund on my return. How do you refund the money to me?</button>
-                <div class="faq-answer" style="background-color: #ffffff;">
-                    <p>Refunds are issued to your original form of payment. Depending on your bank or credit card provider, it may take an additional 3-5 business days for the credit to appear on your statement.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">I just received my order, but one of the items is defective! What should i do?</button>
-                <div class="faq-answer" style="background-color: #ffffff;">
-                    <p>test test</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">I ordered online. Can i return or exchange any items at my local track shop?</button>
-                <div class="faq-answer" style="background-color: #ffffff;">
-                    <p>test test</p>
-                </div>
-            </div>
+            <?php foreach($questions as $item): ?>
+                <?php if($item['q'] && $item['a']): ?>
+                    <div class="faq-item">
+                        <button class="faq-question"><?php echo esc_html($item['q']); ?></button>
+                        <div class="faq-answer" style="background-color: #ffffff;">
+                            <p><?php echo esc_html($item['a']); ?></p>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>

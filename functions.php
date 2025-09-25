@@ -67,3 +67,34 @@ function equinavia_enqueue_styles() {
     );
 }
 add_action('wp_enqueue_scripts', 'equinavia_enqueue_styles');
+
+
+add_filter('acf/settings/save_json', function( $path ) {
+    return get_stylesheet_directory() . '/assets/acf-json';
+});
+
+add_filter('acf/settings/load_json', function( $paths ) {
+    $paths[] = get_stylesheet_directory() . '/assets/acf-json';
+    return $paths;
+});
+
+if( function_exists('acf_add_options_page') ) {
+    acf_add_options_page(array(
+        'page_title'    => 'Theme General Settings',
+        'menu_title'    => 'Theme Settings',
+        'menu_slug'     => 'theme-general-settings',
+        'capability'    => 'edit_posts',
+        'redirect'      => false
+    ));
+}
+
+
+if( function_exists('acf_add_options_page') ) {
+    acf_add_options_page(array(
+        'page_title' => 'Footer Settings',
+        'menu_title' => 'Footer Settings',
+        'menu_slug'  => 'footer-settings',
+        'capability' => 'edit_posts',
+        'redirect'   => false
+    ));
+}
